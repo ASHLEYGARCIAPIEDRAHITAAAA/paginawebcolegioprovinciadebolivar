@@ -1,0 +1,405 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Diseño y Desarrollo Web</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: #f5f3f3;
+}
+
+section {
+    padding: 65px 5%;
+    background: linear-gradient(135deg, #fffafa, #f0e5e5);
+    overflow: hidden;
+}
+
+.contenedor {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.encabezado {
+    text-align: center;
+    margin-bottom: 45px;
+    animation: entrada 1s ease both;
+}
+
+.encabezado span {
+    color: #b00000;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+.encabezado h1 {
+    color: #850000;
+    font-size: clamp(27px, 4vw, 40px);
+    font-weight: 900;
+    margin: 15px 0;
+}
+
+.encabezado h1 b {
+    color: #d0a52c;
+}
+
+.encabezado p {
+    max-width: 750px;
+    margin: auto;
+    color: #665858;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.linea {
+    width: 80px;
+    height: 4px;
+    background: #d5a82d;
+    margin: 20px auto;
+    border-radius: 10px;
+}
+
+/* CONTENEDOR DEL VIDEO */
+
+.video-contenedor {
+    max-width: 950px;
+    margin: auto;
+    padding: 12px;
+    background: linear-gradient(135deg, #650000, #c00000, #d5a82d);
+    border-radius: 22px;
+    box-shadow: 0 15px 35px rgba(80,0,0,.25);
+    animation: aparecer 1.2s ease both;
+    transition: .5s;
+}
+
+.video-contenedor:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(80,0,0,.3);
+}
+
+.video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #180000;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.video video {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+}
+
+.etiqueta {
+    text-align: center;
+    margin-top: 25px;
+    color: #950000;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+/* INFORMACIÓN */
+
+.informacion {
+    margin-top: 45px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.tarjeta {
+    background: white;
+    padding: 30px 22px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(80,0,0,.12);
+    border-bottom: 4px solid #b00000;
+    transition: .5s;
+    animation: aparecer 1.3s ease both;
+}
+
+.tarjeta:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 15px 30px rgba(80,0,0,.2);
+}
+
+.icono {
+    width: 65px;
+    height: 65px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #850000, #c00000);
+    color: #ffda58;
+    font-size: 27px;
+    font-weight: 900;
+}
+
+.tarjeta h2 {
+    color: #850000;
+    font-size: 16px;
+    margin: 18px 0 12px;
+    font-weight: 800;
+}
+
+.tarjeta p {
+    color: #665858;
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+/* MENSAJE FINAL */
+
+.mensaje {
+    margin-top: 50px;
+    padding: 38px 25px;
+    background: linear-gradient(110deg, #650000, #c00000);
+    color: white;
+    text-align: center;
+    border-radius: 18px;
+    box-shadow: 0 15px 30px rgba(100,0,0,.2);
+    animation: aparecer 1.5s ease both;
+}
+
+.mensaje h2 {
+    color: #ffda58;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.mensaje p {
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* ETIQUETAS */
+
+.etiquetas {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.etiquetas span {
+    background: white;
+    color: #950000;
+    padding: 12px 19px;
+    border: 1px solid #e6c5b5;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    transition: .4s;
+}
+
+.etiquetas span:hover {
+    background: #a00000;
+    color: white;
+    transform: scale(1.1);
+    box-shadow: 0 5px 15px rgba(100,0,0,.2);
+}
+
+/* ANIMACIONES */
+
+@keyframes entrada {
+    from {
+        opacity: 0;
+        transform: translateY(-25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+    .informacion {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    section {
+        padding: 45px 18px;
+    }
+
+    .informacion {
+        grid-template-columns: 1fr;
+    }
+
+    .mensaje h2 {
+        font-size: 21px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<section>
+
+<div class="contenedor">
+
+    <!-- ENCABEZADO -->
+
+    <div class="encabezado">
+
+        <span>TECNOLOGÍA · CREATIVIDAD · INNOVACIÓN</span>
+
+        <h1>Diseño y <b>Desarrollo Web</b></h1>
+
+        <div class="linea"></div>
+
+        <p>
+            Descubre el fascinante mundo del diseño y desarrollo web,
+            donde la creatividad y la tecnología se unen para crear
+            páginas web modernas, atractivas, interactivas y funcionales.
+        </p>
+
+    </div>
+
+    <!-- VIDEO PRINCIPAL -->
+
+    <div class="video-contenedor">
+
+        <div class="video">
+
+            <video controls poster="">
+                <source src="VIDEO2.mp4" type="video/mp4">
+                Tu navegador no puede reproducir este video.
+            </video>
+
+        </div>
+
+    </div>
+
+    <div class="etiqueta">
+        <span>▶ VIDEO EDUCATIVO · DISEÑO Y DESARROLLO WEB</span>
+    </div>
+
+    <!-- INFORMACIÓN -->
+
+    <div class="informacion">
+
+        <div class="tarjeta">
+
+            <div class="icono">✦</div>
+
+            <h2>Diseño Web</h2>
+
+            <p>
+                Consiste en crear la apariencia visual de una página,
+                organizando colores, imágenes, textos, botones
+                y elementos gráficos.
+            </p>
+
+        </div>
+
+        <div class="tarjeta">
+
+            <div class="icono">⌘</div>
+
+            <h2>Desarrollo Web</h2>
+
+            <p>
+                Es el proceso de programación que permite
+                construir páginas web funcionales mediante
+                diferentes lenguajes y herramientas.
+            </p>
+
+        </div>
+
+        <div class="tarjeta">
+
+            <div class="icono">⌨</div>
+
+            <h2>Programación</h2>
+
+            <p>
+                Utiliza lenguajes como HTML, CSS y JavaScript
+                para estructurar, diseñar y agregar
+                interactividad a los sitios web.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- MENSAJE FINAL -->
+
+    <div class="mensaje">
+
+        <h2>¡La creatividad se convierte en tecnología!</h2>
+
+        <p>
+            El diseño y desarrollo web nos permite transformar
+            nuestras ideas en experiencias digitales,
+            creando espacios modernos para compartir información,
+            aprender y comunicarnos.
+        </p>
+
+    </div>
+
+    <!-- ETIQUETAS -->
+
+    <div class="etiquetas">
+
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>JavaScript</span>
+        <span>Diseño Web</span>
+        <span>Programación</span>
+        <span>Tecnología</span>
+
+    </div>
+
+</div>
+
+</section>
+
+</body>
+</html>

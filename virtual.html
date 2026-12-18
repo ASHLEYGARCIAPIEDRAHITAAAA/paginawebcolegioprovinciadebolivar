@@ -1,0 +1,446 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valores Bolivarenses</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: #f5f3f3;
+}
+
+section {
+    padding: 65px 5%;
+    background: linear-gradient(135deg, #fffafa, #f0e5e5);
+    overflow: hidden;
+}
+
+.contenedor {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.encabezado {
+    text-align: center;
+    margin-bottom: 50px;
+    animation: entrada 1s ease both;
+}
+
+.encabezado span {
+    color: #b00000;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+.encabezado h1 {
+    color: #850000;
+    font-size: clamp(27px, 4vw, 40px);
+    font-weight: 900;
+    margin: 15px 0;
+}
+
+.encabezado h1 b {
+    color: #d0a52c;
+}
+
+.encabezado p {
+    max-width: 700px;
+    margin: auto;
+    color: #665858;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.linea {
+    width: 80px;
+    height: 4px;
+    background: #d5a82d;
+    margin: 20px auto;
+    border-radius: 10px;
+}
+
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    perspective: 1200px;
+}
+
+.tarjeta {
+    height: 300px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    box-shadow: 0 12px 25px rgba(80,0,0,.18);
+    opacity: 0;
+    animation: domino 1s ease forwards;
+}
+
+.tarjeta:nth-child(1) {
+    animation-delay: .2s;
+}
+
+.tarjeta:nth-child(2) {
+    animation-delay: .7s;
+}
+
+.tarjeta:nth-child(3) {
+    animation-delay: 1.2s;
+}
+
+.tarjeta:nth-child(4) {
+    animation-delay: 1.7s;
+}
+
+.tarjeta:nth-child(5) {
+    animation-delay: 2.2s;
+}
+
+.tarjeta:nth-child(6) {
+    animation-delay: 2.7s;
+}
+
+@keyframes domino {
+    0% {
+        opacity: 0;
+        transform: perspective(1000px) rotateY(-80deg) translateX(-80px);
+        filter: blur(10px);
+    }
+
+    60% {
+        opacity: 1;
+        transform: perspective(1000px) rotateY(15deg) translateX(10px);
+        filter: blur(0);
+    }
+
+    100% {
+        opacity: 1;
+        transform: perspective(1000px) rotateY(0) translateX(0);
+    }
+}
+
+.tarjeta img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .8s ease, filter .8s ease;
+    animation: movimiento 8s ease-in-out infinite;
+}
+
+.tarjeta:nth-child(even) img {
+    animation-delay: -4s;
+}
+
+@keyframes movimiento {
+    0%, 100% {
+        transform: scale(1) rotate(0deg);
+    }
+
+    50% {
+        transform: scale(1.08) rotate(2deg);
+    }
+}
+
+.tarjeta::before {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    background: linear-gradient(
+        transparent 15%,
+        rgba(70,0,0,.95)
+    );
+    pointer-events: none;
+}
+
+.tarjeta::after {
+    content: "";
+    position: absolute;
+    z-index: 3;
+    top: -100%;
+    left: -100%;
+    width: 60%;
+    height: 300%;
+    background: rgba(255,255,255,.25);
+    transform: rotate(35deg);
+    transition: left .8s;
+    pointer-events: none;
+}
+
+.tarjeta:hover::after {
+    left: 160%;
+}
+
+.tarjeta:hover img {
+    animation: giro 1.5s ease-in-out;
+    filter: brightness(.75);
+}
+
+@keyframes giro {
+    0% {
+        transform: scale(1) rotate(0);
+    }
+
+    50% {
+        transform: scale(1.15) rotateY(180deg);
+    }
+
+    100% {
+        transform: scale(1.1) rotateY(360deg);
+    }
+}
+
+.informacion {
+    position: absolute;
+    z-index: 4;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 25px;
+    color: white;
+    transition: .5s;
+}
+
+.informacion span {
+    color: #ffda58;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.informacion h2 {
+    font-size: 19px;
+    font-weight: 800;
+    margin: 10px 0;
+}
+
+.informacion p {
+    font-size: 11px;
+    line-height: 1.7;
+    color: #ffe9e9;
+}
+
+.tarjeta:hover .informacion {
+    transform: translateY(-12px);
+}
+
+.mensaje {
+    margin-top: 50px;
+    padding: 38px 20px;
+    background: linear-gradient(110deg, #650000, #c00000);
+    color: white;
+    text-align: center;
+    border-radius: 18px;
+    box-shadow: 0 15px 30px rgba(100,0,0,.2);
+    animation: aparecer 1.5s ease both;
+}
+
+.mensaje h2 {
+    color: #ffda58;
+    font-size: 26px;
+    margin-bottom: 12px;
+}
+
+.mensaje p {
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.valores {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.valores span {
+    background: white;
+    color: #950000;
+    padding: 12px 19px;
+    border: 1px solid #e6c5b5;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    transition: .4s;
+}
+
+.valores span:hover {
+    background: #a00000;
+    color: white;
+    transform: scale(1.12) rotate(-3deg);
+    box-shadow: 0 5px 15px rgba(100,0,0,.2);
+}
+
+@keyframes entrada {
+    from {
+        opacity: 0;
+        transform: translateY(-25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 850px) {
+    .galeria {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    section {
+        padding: 45px 18px;
+    }
+
+    .galeria {
+        grid-template-columns: 1fr;
+    }
+
+    .tarjeta {
+        height: 270px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tarjeta, .encabezado, .tarjeta img, .mensaje {
+        animation: none;
+        opacity: 1;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<section>
+
+    <div class="contenedor">
+
+        <div class="encabezado">
+
+            <span>IDENTIDAD · RESPETO · CONVIVENCIA</span>
+
+            <h1>Nuestros <b>Valores Bolivarenses</b></h1>
+
+            <div class="linea"></div>
+
+            <p>
+                Los valores representan los principios que fortalecen
+                nuestra comunidad educativa. Cada acción demuestra
+                nuestro compromiso con una convivencia respetuosa,
+                solidaria y responsable.
+            </p>
+
+        </div>
+
+        <div class="galeria">
+
+            <div class="tarjeta">
+                <img src="respeto.jpg" alt="Respeto">
+                <div class="informacion">
+                    <span>VALOR 01</span>
+                    <h2>El poder del respeto</h2>
+                    <p>Reconocemos y valoramos a cada persona.</p>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <img src="companerismo.jpg" alt="Compañerismo">
+                <div class="informacion">
+                    <span>VALOR 02</span>
+                    <h2>El compañerismo nos une</h2>
+                    <p>Construimos amistades basadas en la confianza.</p>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <img src="trabajo_en_equipo.jpg" alt="Trabajo en equipo">
+                <div class="informacion">
+                    <span>VALOR 03</span>
+                    <h2>Juntos somos mejores</h2>
+                    <p>El trabajo en equipo nos ayuda a crecer.</p>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <img src="solidaridad.jpg" alt="Solidaridad">
+                <div class="informacion">
+                    <span>VALOR 04</span>
+                    <h2>La solidaridad nos une</h2>
+                    <p>Ayudamos a los demás con generosidad.</p>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <img src="responsabilidad.jpg" alt="Responsabilidad">
+                <div class="informacion">
+                    <span>VALOR 05</span>
+                    <h2>Responsabilidad en acción</h2>
+                    <p>Cumplimos nuestros compromisos con dedicación.</p>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <img src="empatia.jpg" alt="Empatía">
+                <div class="informacion">
+                    <span>VALOR 06</span>
+                    <h2>La empatía nos conecta</h2>
+                    <p>Comprendemos y apoyamos a quienes nos rodean.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="mensaje">
+            <h2>¡Los valores nos identifican!</h2>
+            <p>
+                Ser bolivarense significa aprender, respetar,
+                compartir y construir juntos un futuro mejor.
+            </p>
+        </div>
+
+        <div class="valores">
+            <span>Respeto</span>
+            <span>Solidaridad</span>
+            <span>Responsabilidad</span>
+            <span>Honestidad</span>
+            <span>Empatía</span>
+            <span>Compañerismo</span>
+            <span>Perseverancia</span>
+            <span>Justicia</span>
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+</html>
